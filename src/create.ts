@@ -10,6 +10,7 @@ import { getExtensionOverrideSetting } from "./model/extensionOverride";
 import { isImage, isPastedImage, md5sum } from "./utils";
 import { saveOriginalName } from "./lib/originalStorage";
 import { t } from "./i18n/index";
+import { getLinkTextForAttachment } from "./lib/linkText";
 
 // Batch rename notices so rapid renames (e.g. paste bursts, rearrange-driven
 // rename cascades) collapse into a single Notice instead of flooding the UI.
@@ -77,26 +78,29 @@ export class CreateHandler {
     debugLog("processAttach - metadata:", metadata);
 
     const attachPath = metadata.getAttachmentPath(setting);
-    metadata.getAttachFileName(setting, this.settings.dateFormat, attach, this.app.vault.adapter).then((attachName) => {
-      attachName = attachName + "." + attach.extension;
-      // make sure the attachment path was created
-      this.app.vault.adapter
-        .exists(attachPath, true)
-        .then(async (exists) => {
-          if (!exists) {
-            await this.app.vault.adapter.mkdir(attachPath);
-            debugLog("processAttach - create path:", attachPath);
-          }
-        })
-        .finally(() => {
-          const attachPathFolder = this.app.vault.getAbstractFileByPath(attachPath) as TFolder;
-          // deduplicate the new name if needed
-          deduplicateNewName(attachName, attachPathFolder).then(({ name }) => {
-            debugLog("processAttach - new path of file:", path.join(attachPath, name));
-            this.renameCreateFile(attach, attachPath, name, source);
+    const linkText = getLinkTextForAttachment(this.app, source.path, attach.path);
+    metadata
+      .getAttachFileName(setting, this.settings.dateFormat, attach, this.app.vault.adapter, undefined, linkText)
+      .then((attachName) => {
+        attachName = attachName + "." + attach.extension;
+        // make sure the attachment path was created
+        this.app.vault.adapter
+          .exists(attachPath, true)
+          .then(async (exists) => {
+            if (!exists) {
+              await this.app.vault.adapter.mkdir(attachPath);
+              debugLog("processAttach - create path:", attachPath);
+            }
+          })
+          .finally(() => {
+            const attachPathFolder = this.app.vault.getAbstractFileByPath(attachPath) as TFolder;
+            // deduplicate the new name if needed
+            deduplicateNewName(attachName, attachPathFolder).then(({ name }) => {
+              debugLog("processAttach - new path of file:", path.join(attachPath, name));
+              this.renameCreateFile(attach, attachPath, name, source);
+            });
           });
-        });
-    });
+      });
   }
 
   /**

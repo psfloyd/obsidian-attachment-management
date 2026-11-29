@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Obsidian plugin (`attachment-management`) that customizes attachment paths per-note using variables (`${notepath}`, `${notename}`, `${parent}`, `${originalname}`, `${date}`, `${md5}`) and auto-renames on file events. Targets Obsidian's plugin API; entry point is [src/main.ts](src/main.ts), bundled into a single `main.js`.
+Obsidian plugin (`attachment-management`) that customizes attachment paths per-note using variables (`${notepath}`, `${notename}`, `${parent}`, `${originalname}`, `${date}`, `${md5}`, `${linktext}`) and auto-renames on file events. Targets Obsidian's plugin API; entry point is [src/main.ts](src/main.ts), bundled into a single `main.js`.
 
 ## Commands
 
@@ -41,6 +41,7 @@ Obsidian's API does not fire `paste`/`drop` for canvas, and on markdown the file
 - [src/lib/originalStorage.ts](src/lib/originalStorage.ts) — persists `${originalname}` mappings as `{n, md5}` records in `data.json` so the original filename survives later renames. Cleanup is manual via the `Clear unused original name storage` command (matches by md5 of current vault attachments).
 - [src/lib/path.ts](src/lib/path.ts) — local minimal path helpers (do not import Node `path`; plugin must work on mobile).
 - [src/lib/linkDetector.ts](src/lib/linkDetector.ts) — scans markdown/canvas content for attachment links during rearrange.
+- [src/lib/linkText.ts](src/lib/linkText.ts) — `getLinkTextForAttachment`: resolves `${linktext}` from the note's `metadataCache` links/embeds (markdown `[text](…)` or wikilink alias `[[…|text]]`; size hints like `|300` ignored), sanitized for file names. Empty ⇒ `getAttachFileName` falls back to `${originalname}`.
 - [src/lib/deduplicate.ts](src/lib/deduplicate.ts) — `deduplicateNewName` for collision handling on create/rename.
 - [src/lib/log.ts](src/lib/log.ts) — `debugLog` gated on `BUILD_ENV !== "production"` (defined by [esbuild.config.mjs](esbuild.config.mjs)).
 - [src/i18n/](src/i18n/) — custom i18n (not Obsidian's). `initI18n()` runs at plugin load, auto-detects via `moment.locale()`, supports `en` and `zh` with English fallback. Use `t("key.path", {param})`. The English locale is typed `as const satisfies TranslationMap` and acts as the source of truth: `t()` is generic over `TKey = TPath<typeof en>`, so unknown keys, missing `{placeholder}` params, and wrong param names are compile errors. `zh` is `as const satisfies LocaleShape<typeof en>` so any missing/extra/typo'd key in `zh` also errors at compile time (literal `${name}` docs inside descriptions are skipped by the placeholder extractor).

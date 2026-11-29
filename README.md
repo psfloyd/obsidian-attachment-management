@@ -107,6 +107,7 @@ Set how to rename the attachment and available variables:
 - `${originalname}`: The **filename** of the attachment file when first time it created.
 - `${date}`: Date time format by [Moment format options](https://momentjscom.readthedocs.io/en/latest/moment/04-displaying/01-format)
 - `${md5}`: MD5 hash of the attachment file (calculated when the attachment file was first created in the vault).
+- `${linktext}`: The **text of the link** to the attachment in the note, e.g. `Invoice` for `[Invoice](att/file.pdf)` or `[[att/file.pdf|Invoice]]`. Falls back to `${originalname}` when the link has no text (`![](file.pdf)`, `[[file.pdf]]`). Characters illegal in file names are replaced with `-`. If several links point to the same attachment, the first one with text wins.
 
 default value `IMG-{date}`.
 

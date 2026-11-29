@@ -7,6 +7,7 @@ import {
   SETTINGS_VARIABLES_NOTEPARENT,
   SETTINGS_VARIABLES_NOTEPATH,
   SETTINGS_VARIABLES_ORIGINALNAME,
+  SETTINGS_VARIABLES_LINKTEXT,
 } from "../lib/constant";
 import { getRootPath } from "../commons";
 import { path } from "../lib/path";
@@ -67,6 +68,8 @@ class Metadata {
    * @param {AttachmentManagementPluginSettings} [pluginSettings] - plugin settings; when provided
    *   enables ${originalname} lookup from the persisted storage so the original
    *   name survives subsequent renames (e.g. rearrange).
+   * @param {string} [linkText] - text of the note's link to the attachment, used for ${linktext};
+   *   falls back to the original name when empty.
    * @return {string} the formatted attachment file name
    */
   async getAttachFileName(
@@ -75,6 +78,7 @@ class Metadata {
     originalAttach: TFile,
     adapter: DataAdapter,
     pluginSettings?: AttachmentManagementPluginSettings,
+    linkText?: string,
   ): Promise<string> {
     // Anchor ${date} to the attachment's ctime
     const dateTime = window.moment(originalAttach.stat.ctime).format(dateFormat);
@@ -105,7 +109,8 @@ class Metadata {
       .replace(`${SETTINGS_VARIABLES_DATES}`, dateTime)
       .replace(`${SETTINGS_VARIABLES_NOTENAME}`, this.basename)
       .replace(`${SETTINGS_VARIABLES_MD5}`, md5)
-      .replace(`${SETTINGS_VARIABLES_ORIGINALNAME}`, originalName);
+      .replace(`${SETTINGS_VARIABLES_ORIGINALNAME}`, originalName)
+      .replace(`${SETTINGS_VARIABLES_LINKTEXT}`, () => linkText || originalName);
   }
 
   /**

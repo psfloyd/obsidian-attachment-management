@@ -5,6 +5,7 @@ export const SETTINGS_VARIABLES_NOTEPARENT = "${parent}";
 export const SETTINGS_VARIABLES_ORIGINALNAME = "${originalname}";
 export const SETTINGS_VARIABLES_EXTENSION = "${extension}";
 export const SETTINGS_VARIABLES_MD5 = "${md5}";
+export const SETTINGS_VARIABLES_LINKTEXT = "${linktext}";
 export const SETTINGS_ROOT_OBSFOLDER = "obsFolder";
 export const SETTINGS_ROOT_INFOLDER = "inFolderBelow";
 export const SETTINGS_ROOT_NEXTTONOTE = "nextToNote";

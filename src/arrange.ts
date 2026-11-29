@@ -9,6 +9,7 @@ import { deduplicateNewName } from "./lib/deduplicate";
 import { getMetadata } from "./settings/metadata";
 import { getActiveFile } from "./commons";
 import { isExcluded } from "./exclude";
+import { getLinkTextForAttachment } from "./lib/linkText";
 
 // const bannerRegex = /!\[\[(.*?)\]\]/i;
 
@@ -92,6 +93,7 @@ export class ArrangeHandler {
           linkFile,
           this.app.vault.adapter,
           this.pluginSettings,
+          getLinkTextForAttachment(this.app, obNote, linkFile.path),
         );
 
         // ignore if the path was equal to current link

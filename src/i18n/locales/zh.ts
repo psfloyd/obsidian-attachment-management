@@ -27,7 +27,7 @@ export const zhCn = {
     },
     attachmentFormat: {
       name: "附件格式",
-      desc: "定义如何命名附件文件，可用变量 ${date}、${notename}、${md5} 和 ${originalname}。",
+      desc: "定义如何命名附件文件，可用变量 ${date}、${notename}、${md5}、${originalname} 和 ${linktext}。",
     },
     dateFormat: {
       name: "日期格式",

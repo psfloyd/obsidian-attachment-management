@@ -26,7 +26,7 @@ export const en = {
     },
     attachmentFormat: {
       name: "Attachment format",
-      desc: "Define how to name the attachment file, available variables ${date}, ${notename}, ${md5} and ${originalname}.",
+      desc: "Define how to name the attachment file, available variables ${date}, ${notename}, ${md5}, ${originalname} and ${linktext}.",
     },
     dateFormat: {
       name: "Date format",

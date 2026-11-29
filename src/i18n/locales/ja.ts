@@ -27,7 +27,7 @@ export const ja = {
     },
     attachmentFormat: {
       name: "添付ファイルのフォーマット",
-      desc: "添付ファイルの名前の付け方を定義します。利用可能な変数：${date}、${notename}、${md5}、${originalname}。",
+      desc: "添付ファイルの名前の付け方を定義します。利用可能な変数：${date}、${notename}、${md5}、${originalname}、${linktext}。",
     },
     dateFormat: {
       name: "日付フォーマット",
